@@ -1,0 +1,26 @@
+﻿@model IEnumerable<JavniModul.ViewModel.VMVideo>
+
+@{
+    ViewData["Title"] = "Video Gallery";
+}
+
+<div class="row">
+    @foreach (var video in Model)
+    {
+        <div class="col-md-4">
+            <div class="card services-card">
+                <div class="services-img-window">
+                    <img src="@video.ImageContent" class="card-img-top img-fluid">
+                </div>
+                <div class="card-body">
+                    @foreach (var field in new string[] { "Name", "Description", "TotalSeconds", "GenreName" })
+                    {
+                        <h3 class="card-title text-dark">@video.GetType().GetProperty(field).GetValue(video, null)</h3>
+                        <p class="card-text text-dark">@video.GetType().GetProperty(field).GetValue(video, null)</p>
+                    }
+                    <a class="btn btn-secondary btn-blue" href="@Url.Action("Details", "Video", new { id = video.Id })">Play Video</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,45 @@
+﻿@using System.Net;
+@using JavniModul.ViewModel;
+@model IEnumerable<VMUser>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            @foreach (var header in new string[] { "Id", "CreatedAt", "DeletedAt", "Username", "FirstName", "LastName", "Email", "IsConfirmed", "SecurityToken" })
+            {
+                <th>@Html.DisplayNameFor(model => model.GetType().GetProperty(header))</th>
+            }
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var encodedSecToken = WebUtility.UrlEncode(item.SecurityToken);
+
+            <tr>
+                @foreach (var field in new string[] { "Id", "CreatedAt", "DeletedAt", "Username", "FirstName", "LastName", "Email", "IsConfirmed" })
+                {
+                    <td>@Html.DisplayFor(modelItem => item.GetType().GetProperty(field).GetValue(item, null))</td>
+                }
+                <td>@encodedSecToken</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

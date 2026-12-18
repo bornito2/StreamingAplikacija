@@ -1,0 +1,37 @@
+﻿@using JavniModul.ViewModel;
+@model VMUser
+
+@{
+    ViewData["Title"] = "User profile";
+}
+
+<div class="row justify-content-center">
+    <h1>@ViewData["Title"]</h1>
+
+    <div>
+        <h1>User - @Model.FirstName @Model.LastName</h1>
+
+        <hr />
+        <dl class="row">
+            @foreach (var field in new string[] { "Id", "CreatedAt", "Username", "FirstName", "LastName", "Email", "Phone", "IsConfirmed" })
+            {
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.GetType().GetProperty(field))
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.GetType().GetProperty(field).GetValue(Model, null))
+                </dd>
+            }
+            <dt class="col-sm-2">
+                Country
+            </dt>
+            <dd class="col-sm-10">
+                @ViewBag.CountryName
+            </dd>
+        </dl>
+    </div>
+    <div>
+        <a class="btn btn-primary" asp-area="" asp-controller="User" asp-action="ChangePassword">Change password</a>
+        <a class="btn btn-secondary" asp-area="" asp-controller="Video" asp-action="Video">Back</a>
+    </div>
+</div>

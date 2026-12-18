@@ -1,0 +1,40 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] Javni modul</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/JavniModul.styles.css" asp-append-version="true" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .centered-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .btn-custom {
+            background-color: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="centered-container">
+        <h1>Streaming aplikacija</h1>
+        <div class="btn-group" role="group" aria-label="Basic example">
+            <a class="btn btn-custom" asp-area="" asp-controller="User" asp-action="Login">Login</a>
+            <a class="btn btn-custom" asp-area="" asp-controller="User" asp-action="Register">Register</a>
+        </div>
+    </div>
+</body>
+</html>
